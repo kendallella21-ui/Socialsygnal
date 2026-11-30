@@ -43,12 +43,11 @@ button{min-height:56px;border:0;border-radius:999px;background:var(--ink);color:
 </head>
 <body>
 <div class="top"><a class="logo" href="/">SYGNAL</a><a class="back" href="/pilot">← Back</a></div>
-<p class="preview" id="preview" hidden><b>Preview:</b> answers aren't being saved yet. Connect the sign-up form before sharing this page.</p>
 <main class="card">
   <h1>Join the SYGNAL pilot</h1>
-  <p class="sub">Two quick questions. <b>This is not an order and you won't be charged.</b> SYGNAL is still in development.</p>
+  <p class="sub"><span id="count">Two quick questions.</span> <b>This is not an order and you won't be charged.</b> SYGNAL is still in development.</p>
   <form id="pilot" novalidate>
-    <label class="field">Your email
+    <label class="field" id="email-field">Your email
       <input id="email" type="email" placeholder="you@email.com" autocomplete="email" required>
     </label>
     <fieldset>
@@ -60,18 +59,24 @@ button{min-height:56px;border:0;border-radius:999px;background:var(--ink);color:
     </fieldset>
     <p class="err" id="err" aria-live="polite"></p>
     <button type="submit" id="send">Join the pilot</button>
-    <p class="fine">We'll only use your email to contact you about the SYGNAL pilot.</p>
+    <p class="fine" id="fine">We'll only use your email to contact you about the SYGNAL pilot.</p>
   </form>
 </main>
 <script>
 (function(){
   var form = document.getElementById('pilot'), err = document.getElementById('err'), send = document.getElementById('send');
-  if (!window.SYGNAL_FORM) document.getElementById('preview').hidden = false;
+  var saving = !!window.SYGNAL_FORM;
+  if (!saving) {
+    // No sign-up form connected yet: ask only the question, so no email is collected and lost.
+    document.getElementById('email-field').hidden = true;
+    document.getElementById('fine').hidden = true;
+    document.getElementById('count').textContent = 'One quick question.';
+  }
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var email = document.getElementById('email').value.trim();
     var pick = form.querySelector('input[name=consider]:checked');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a full email address, like you@email.com.'; return; }
+    if (saving && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a full email address, like you@email.com.'; return; }
     if (!pick) { err.textContent = 'Choose an answer to the question.'; return; }
     err.textContent = '';
     var next = '/pilot-thanks-' + pick.value;
