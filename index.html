@@ -16,6 +16,7 @@
   --sans:"Manrope","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -45,6 +46,9 @@ h1,h2,h3,.disp{font-family:var(--display);letter-spacing:-.04em}
 .hero-copy h1{margin:22px 0 0;font-size:clamp(48px,5.8vw,88px);line-height:1.02}
 .hero-copy .lede{margin:24px 0 0;max-width:500px}
 .hero-copy .seg{justify-content:flex-start}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.buy-big{min-height:52px;padding:0 28px;font-size:16px;box-shadow:0 10px 26px var(--glow)}
+.hero-copy .hero-cta+.seg{margin-top:18px}
 .hero-grid .stage{margin-top:0}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--tint);color:var(--text);font-weight:600;font-size:14px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;flex:none}
@@ -269,6 +273,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .hero-copy h1{margin-inline:auto}
   .hero-copy .lede{margin-inline:auto}
   .hero-copy .seg{justify-content:center}
+  .hero-cta{justify-content:center}
 }
 @media (max-width:600px){
   .wrap{width:calc(100% - 32px)}
@@ -285,6 +290,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="/config.js"></script>
 </head>
 <body>
 
@@ -294,7 +302,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     <nav class="links" aria-label="Main">
       <a href="#modes">Modes</a><a href="#app">App</a><a href="#hosts">Hosts</a><a href="#finishes">Finishes</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="pill-btn dark" href="#join">Get early access</a>
+    <a class="pill-btn dark" href="/buy">Buy now</a>
   </div>
 </div>
 
@@ -305,6 +313,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     <p class="badge t"><span class="dot t"></span><span data-b="label">Open</span> · <span data-b="tells">Come say hi</span></p>
     <h1><span class="soft">Say nothing.</span> <span class="hl t">SYGNAL</span> everything.</h1>
     <p class="lede">A minimal digital watch with a light ring that glows green, blue, or red, so the room knows whether you want to meet someone, be social, or be left alone.</p>
+    <div class="hero-cta">
+      <a class="pill-btn dark buy-big" href="/buy">Buy now · $89</a>
+      <a class="pill-btn line" href="#app">See how it works</a>
+    </div>
     <div class="seg" role="group" aria-label="Choose a mode">
       <button type="button" data-mode="open" aria-pressed="true" style="--c:#3FB874;--g:rgba(63,184,116,.45)"><i></i>Open</button>
       <button type="button" data-mode="social" aria-pressed="false" style="--c:#5B8DEF;--g:rgba(91,141,239,.45)"><i></i>Social</button>
@@ -462,8 +474,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     <div class="wrap">
       <h2 class="h2">Pick your plan.</h2>
       <div class="grid3">
-        <div class="plan"><b>Solo</b><span class="price">$89</span><span>One band, every mood.</span><span class="gap"></span><a href="#join" style="border:1px solid var(--ink)">Reserve Solo</a></div>
-        <div class="plan feat t"><b>Crew · Most popular</b><span class="price">$239</span><span>Three bands for roommates, lifting partners, and friend groups.</span><span class="gap"></span><a href="#join" style="background:var(--ink);color:#fff">Reserve Crew</a></div>
+        <div class="plan"><b>Solo</b><span class="price">$89</span><span>One band, every mood.</span><span class="gap"></span><a href="/buy?plan=solo" style="border:1px solid var(--ink)">Buy Solo</a></div>
+        <div class="plan feat t"><b>Crew · Most popular</b><span class="price">$239</span><span>Three bands for roommates, lifting partners, and friend groups.</span><span class="gap"></span><a href="/buy?plan=crew" style="background:var(--ink);color:#fff">Buy Crew</a></div>
         <div class="plan"><b>Host</b><span class="price">Custom</span><span>Gyms, venues, campus orgs, and event producers.</span><span class="gap"></span><a href="#join" style="border:1px solid var(--ink)">Talk to us</a></div>
       </div>
     </div>
@@ -494,8 +506,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       <div class="cta-in">
         <p class="kick">PEOPLE. FITNESS. CONNECTION.</p>
         <h2>Wear your intention.</h2>
-        <p class="cp">Join the waitlist for founding pricing and first access to SYGNAL nights in your city.</p>
-        <form class="join" id="wait" novalidate>
+        <p class="cp">Be one of the first to wear SYGNAL at Colorado Mesa.</p>
+        <a class="pill-btn dark buy-big" href="/buy" style="margin-top:28px">Buy now · $89</a>
+        <form class="join" id="wait" novalidate hidden>
           <label class="sr" for="email">Email address</label>
           <input id="email" type="email" placeholder="you@email.com" autocomplete="email">
           <button type="submit">Get early access</button>
@@ -649,14 +662,21 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     tally();
   }, 2200);
 
-  // Waitlist
-  document.getElementById('wait').addEventListener('submit', function(e){
-    e.preventDefault();
-    var v = document.getElementById('email').value.trim();
-    document.getElementById('msg').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
-      ? "You're on the list. We'll email you before the founding drop."
-      : 'Enter a full email address, like you@email.com.';
-  });
+  // Waitlist: only shown once a real sign-up form address is set in config.js
+  var wait = document.getElementById('wait'), msg = document.getElementById('msg');
+  if (window.SYGNAL_FORM) {
+    wait.hidden = false;
+    wait.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = document.getElementById('email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = 'Enter a full email address, like you@email.com.'; return; }
+      var fd = new FormData(); fd.append('email', v); fd.append('source', 'home waitlist');
+      msg.textContent = 'Sending…';
+      fetch(window.SYGNAL_FORM, {method:'POST', body:fd, headers:{Accept:'application/json'}})
+        .then(function(r){ msg.textContent = r.ok ? "You're on the list. We'll email you before launch." : "That didn't go through. Please try again."; })
+        .catch(function(){ msg.textContent = "That didn't go through. Check your connection and try again."; });
+    });
+  }
 
   setMode('open');
 })();
