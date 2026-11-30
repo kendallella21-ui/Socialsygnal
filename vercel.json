@@ -1,3 +1,8 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/buy", "destination": "/pilot", "permanent": false },
+    { "source": "/reserved-solo", "destination": "/pilot", "permanent": false },
+    { "source": "/reserved-crew", "destination": "/pilot", "permanent": false }
+  ]
 }

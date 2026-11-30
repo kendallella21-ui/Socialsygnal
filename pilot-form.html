@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the SYGNAL Pilot</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0C;--ink-2:#33334A;--ink-3:#4A4A5A;--line:#E4E4EA;--text:#1E7A47;--glow:rgba(63,184,116,.45);--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--sans:"Manrope","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(45% 55% at 82% 12%,rgba(255,244,226,.95),rgba(255,244,226,0) 70%),radial-gradient(50% 60% at 10% 85%,rgba(255,214,196,.8),rgba(255,214,196,0) 70%),linear-gradient(165deg,#B9CFF3 0%,#D7E3F8 32%,#F3E6E4 62%,#F9D2BC 100%) fixed}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:8px}
+.top{display:flex;justify-content:space-between;align-items:center;width:min(1160px,100% - 32px);margin:0 auto;height:66px;font-size:14px}
+.logo{font-family:var(--display);font-weight:700;letter-spacing:.28em;font-size:16px;text-decoration:none}
+.top a.back{text-decoration:none;color:var(--ink-2)}
+.preview{width:min(600px,100% - 32px);margin:8px auto 0;padding:10px 16px;border-radius:14px;background:#FFF4D6;border:1px solid #F0D27A;font-size:14px;color:#5A4500}
+.card{width:min(600px,100% - 32px);margin:24px auto 80px;padding:40px 36px;border-radius:32px;background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);box-shadow:0 20px 60px rgba(120,110,160,.25);backdrop-filter:blur(14px)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,6vw,44px);line-height:1.02;letter-spacing:-.04em}
+.sub{margin-top:10px;color:var(--ink-2)}
+.sub b{color:var(--ink)}
+form{margin-top:28px;display:grid;gap:22px}
+label.field{display:grid;gap:8px;font-weight:700;font-size:15px}
+input[type=email]{min-height:52px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:#fff;font:500 16px var(--sans);color:var(--ink)}
+fieldset{border:0;display:grid;gap:8px}
+legend{font-weight:700;font-size:15px;margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
+.opt:has(input:checked){border-color:var(--ink)}
+.opt input{width:18px;height:18px;accent-color:#0B0B0C}
+.err{min-height:1.4em;font-size:14px;font-weight:600;color:#A32A36}
+button{min-height:56px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 17px var(--sans);cursor:pointer;box-shadow:0 12px 30px var(--glow)}
+.fine{font-size:13px;color:var(--ink-3)}
+@media (max-width:600px){.card{padding:30px 20px}}
+</style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="/config.js"></script>
+</head>
+<body>
+<div class="top"><a class="logo" href="/">SYGNAL</a><a class="back" href="/pilot">← Back</a></div>
+<p class="preview" id="preview" hidden><b>Preview:</b> answers aren't being saved yet. Connect the sign-up form before sharing this page.</p>
+<main class="card">
+  <h1>Join the SYGNAL pilot</h1>
+  <p class="sub">Two quick questions. <b>This is not an order and you won't be charged.</b> SYGNAL is still in development.</p>
+  <form id="pilot" novalidate>
+    <label class="field">Your email
+      <input id="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+    </label>
+    <fieldset>
+      <legend>Would you seriously consider buying SYGNAL at $89?</legend>
+      <label class="opt"><input type="radio" name="consider" value="yes">Yes, definitely</label>
+      <label class="opt"><input type="radio" name="consider" value="probably">Probably</label>
+      <label class="opt"><input type="radio" name="consider" value="unsure">Not sure</label>
+      <label class="opt"><input type="radio" name="consider" value="no">No</label>
+    </fieldset>
+    <p class="err" id="err" aria-live="polite"></p>
+    <button type="submit" id="send">Join the pilot</button>
+    <p class="fine">We'll only use your email to contact you about the SYGNAL pilot.</p>
+  </form>
+</main>
+<script>
+(function(){
+  var form = document.getElementById('pilot'), err = document.getElementById('err'), send = document.getElementById('send');
+  if (!window.SYGNAL_FORM) document.getElementById('preview').hidden = false;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email').value.trim();
+    var pick = form.querySelector('input[name=consider]:checked');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Enter a full email address, like you@email.com.'; return; }
+    if (!pick) { err.textContent = 'Choose an answer to the question.'; return; }
+    err.textContent = '';
+    var next = '/pilot-thanks-' + pick.value;
+    if (!window.SYGNAL_FORM) { location.href = next; return; }
+    var fd = new FormData(); fd.append('email', email); fd.append('would_consider_at_89', pick.value); fd.append('source', 'pilot page');
+    send.disabled = true; send.textContent = 'Sending…';
+    fetch(window.SYGNAL_FORM, {method:'POST', body:fd, headers:{Accept:'application/json'}})
+      .then(function(r){
+        if (r.ok) { location.href = next; return; }
+        send.disabled = false; send.textContent = 'Join the pilot';
+        err.textContent = "That didn't go through. Please try again.";
+      })
+      .catch(function(){ send.disabled = false; send.textContent = 'Join the pilot'; err.textContent = "That didn't go through. Check your connection and try again."; });
+  });
+})();
+</script>
+</body>
+</html>
